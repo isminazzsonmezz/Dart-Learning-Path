@@ -1,0 +1,71 @@
+Dart’ta const, final ve immutable kavramları sık karıştırılır. Hepsi “değişmezlik (değerin sabit olması)” ile ilgilidir ama farklı amaçlara hizmet ederler. Aşağıda hepsini sade ve örneklerle açıklıyorum:
+🔵 1. final Nedir?
+✔️ final: Değişken yalnızca 1 kez değer alır, ama değeri runtime’da belirlenebilir.
+Program çalışırken (runtime) değeri atanabilir.
+Daha sonra tekrar değiştirilemez.
+Bellek etkisi yoktur, sadece yeniden atamayı engeller.
+
+
+Örnek:
+final int age = DateTime.now().year; // runtime’da belirlenir
+// age = 30;  // ❌ Hata: final değiştirilemez
+Yani final → “Tek sefer atanır ama çalışırken belirlenebilir.”
+
+
+
+🔵 2. const Nedir?
+✔️ const: Derleme zamanında (compile-time) sabit olması gereken değerlerdir.
+Değeri kod yazılırken belli olmalı.
+Bellekte tek bir kopya tutulur → daha performanslı.
+const değişkenler de değiştirilemez.
+
+
+Örnek:
+const pi = 3.14;
+const names = ["Ali", "Veli"];
+❌ Hatalı kullanım:
+const time = DateTime.now(); // Hata! runtime değeri const olamaz
+
+
+
+🔵 final ve const Arasındaki Fark
+Özellik	                          final	              const
+Değer zamanı	                 runtime	        compile-time
+Tekrar atanabilir mi?	         ❌ Hayır	          ❌ Hayır
+Performans	                      Normal	    Daha hızlı, tek kopya tutulur
+Nesne içi sabitleme	                Yok	                  Var
+
+
+Örnek fark:
+final a = [1,2,3];  // liste değiştirilebilir
+a.add(4);           // ✔️ izin var
+
+const b = [1,2,3];  // tamamen sabit
+b.add(4);           // ❌ Hata!
+
+
+
+🔵 3. Immutable (Değiştirilemez) Nedir?
+✔️ Immutable → “Bir nesnenin kendisi tamamen değiştirilemez” anlamına gelir.
+Dart'ta bir sınıf immutable yapmak için genelde:
+final alanlar kullanılır,
+yapıcılar const yapılır.
+Flutter’da @immutable annotation’ı vardır (foundation paketinden gelir).
+
+Örnek Immutable Class:
+import 'package:flutter/foundation.dart';
+
+@immutable
+class User {
+  final String name;
+  final int age;
+
+  const User(this.name, this.age);
+}
+
+void main() {
+  const user1 = User("Ahmet", 20);
+  // user1.name = "Mehmet"; // ❌ Hata: alanlar final
+}
+Bu sınıfın nesneleri değiştirilemez, yani immutable.
+

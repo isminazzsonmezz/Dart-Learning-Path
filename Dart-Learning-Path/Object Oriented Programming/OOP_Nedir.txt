@@ -1,0 +1,9 @@
+- 🎯 OOP nedir?
+OOP; programı sınıflar (class) ve nesneler (object) kullanarak tasarlama tekniğidir.
+
+
+- 🧱 Temel kavramlar (Dart için)
+✔ Class → Şablon, tasarım
+✔ Object → Class’tan üretilen gerçek örnek
+✔ Property → Nesnenin özellikleri
+✔ Method → Nesnenin yapabildiği işler

@@ -1,0 +1,72 @@
+- Dart’ta bir değişken varsayılan olarak null olamaz.
+- Ama eğer değişkeninin null olabilmesini istiyorsan onun yanına ? koyarsın:
+
+* int age = null; // ❌ HATA
+* int? age = null;
+
+🟩 null-aware access operator: ?.
+- Değişken null ise metot çalışmaz → hata oluşmaz.
+* user?.login(); // user null ise login çalışmaz
+
+
+🟩 null-coalescing operator: ??
+- Null ise sağdaki değeri kullan:
+String? name;
+print(name ?? "İsimsiz"); // İsimsiz
+
+
+🟩 null-coalescing assignment: ??=
+- Sadece null ise atama yap:
+int? age;
+age ??= 18; // age null olduğu için 18 atanır
+
+🟩 null assertion operator: !
+- “null değildir!” demek → null çıkarsa hata verir
+String? text = "Hello";
+print(text!); // Hello (null olursa crash)
+
+🟩 null-aware spread operator: ...?
+- Listeye null eklememek için:
+List<int>? nums = null;
+var list = [1, 2, ...?nums]; // nums null ise eklenmez
+
+
+
+
+-----------------------------------------------------------------------------------------
+
+
+🟦 Fonksiyonlarda Null Safety
+* Parametre null olabilir:
+
+void printName(String? name) {
+  print(name ?? "İsim yok");
+}
+
+* Varsayılan değer atanabilir:
+
+void greet(String name, [String prefix = "Sayın"]) {
+  print("$prefix $name");
+}
+
+* Geri dönüş null olabilir:
+
+String? getUser() {
+  return null;
+}
+
+* required — null olamaz
+
+void register({required String email}) {
+  print(email);
+}
+
+
+
+Operatör	         Açıklama
+?	 -->              tip null olabilir
+?.	 -->              null ise metoda erişme
+??	 -->              null ise sağdaki değeri kullan
+??=	 -->              null ise değer ata
+!	 -->              null olmadığından emin ol
+...? -->	          liste ekle ama null olursa atla
